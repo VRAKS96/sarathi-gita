@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sarathi</string>
+    <string name="title_activity_main">Sarathi</string>
+    <string name="package_name">com.sarathi.gita</string>
+    <string name="custom_url_scheme">com.sarathi.gita</string>
+</resources>

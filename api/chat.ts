@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { retrieveRelevantShlokas } from '../src/lib/librarian.js';
 import type { ScriptureVerse } from '../src/data/scriptures/types.js';
+import { handleCors } from './_cors.js';
 
 interface ChatHistoryItem {
   role: 'user' | 'assistant';
@@ -95,8 +96,10 @@ export default async function handler(
   req: VercelRequest,
   res: VercelResponse
 ) {
+  if (handleCors(req, res)) return;
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'POST, OPTIONS');
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
