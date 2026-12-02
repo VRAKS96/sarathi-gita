@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="glow512" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#1A1412" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldGrad512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2D06B" />
+      <stop offset="55%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#C97B2B" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="#1A1412" />
+  <circle cx="256" cy="256" r="204" fill="url(#glow512)" />
+  <g fill="none" stroke="url(#goldGrad512)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 112 C298 182, 298 278, 256 336 C214 278, 214 182, 256 112 Z" fill="#D4AF37" fill-opacity="0.14" />
+    <path d="M256 336 C192 304, 150 230, 166 150 C208 182, 234 252, 256 336 Z" />
+    <path d="M256 336 C320 304, 362 230, 346 150 C304 182, 278 252, 256 336 Z" />
+    <path d="M256 336 C170 336, 106 282, 102 208 C154 224, 202 272, 256 336 Z" />
+    <path d="M256 336 C342 336, 406 282, 410 208 C358 224, 310 272, 256 336 Z" />
+    <path d="M150 368 Q256 400 362 368" stroke-width="9" opacity="0.85" />
+    <circle cx="256" cy="80" r="8" fill="#F2D06B" stroke="none" />
+  </g>
+</svg>
