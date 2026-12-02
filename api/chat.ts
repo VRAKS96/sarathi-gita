@@ -152,33 +152,46 @@ export default async function handler(
 Verified Bhagavad Gita Shlokas (inhi 5 mein se ek chuno):
 ${formatShlokaContext(topShlokas)}`;
 
-  try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(
-      apiKey
-    )}`;
-
-    const geminiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
+  const requestBody = JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: SYSTEM_INSTRUCTION }],
+    },
+    contents: [
+      {
+        role: 'user',
+        parts: [{ text: userPrompt }],
       },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_INSTRUCTION }],
-        },
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: userPrompt }],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 900,
-          responseMimeType: 'application/json',
-        },
-      }),
-    });
+    ],
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 900,
+      responseMimeType: 'application/json',
+    },
+  });
+
+  const callGemini = (model: string) =>
+    fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+        apiKey
+      )}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: requestBody,
+      }
+    );
+
+  try {
+    let geminiRes = await callGemini('gemini-3.8-flash');
+
+    if (geminiRes.status === 503) {
+      await new Promise((r) => setTimeout(r, 1000));
+      geminiRes = await callGemini('gemini-3.8-flash');
+    }
+
+    if (geminiRes.status === 503) {
+      geminiRes = await callGemini('gemini-2.5-flash');
+    }
 
     if (geminiRes.status === 429) {
       return res.status(429).json({
