@@ -190,7 +190,7 @@ ${formatShlokaContext(topShlokas)}`;
     }
 
     if (geminiRes.status === 503) {
-      geminiRes = await callGemini('gemini-2.5-flash');
+      geminiRes = await callGemini('gemini-3.5-flash-lite');
     }
 
     if (geminiRes.status === 429) {
