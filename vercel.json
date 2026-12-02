@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/chat.ts": {
+      "includeFiles": "src/data/scriptures/**"
+    }
+  },
   "rewrites": [
     {
       "source": "/((?!api/).*)",

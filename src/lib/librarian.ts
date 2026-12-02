@@ -1,5 +1,5 @@
-import { getAllScriptureVerses } from '../data/scriptures';
-import type { ScriptureVerse, ThemeTag } from '../data/scriptures/types';
+import { getAllScriptureVerses } from '../data/scriptures/index.js';
+import type { ScriptureVerse, ThemeTag } from '../data/scriptures/types.js';
 
 const HINGLISH_THEME_MAP: Record<ThemeTag, string[]> = {
   stress: [

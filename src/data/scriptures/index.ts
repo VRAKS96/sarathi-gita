@@ -1,5 +1,5 @@
-import bhagavadGitaData from './bhagavad-gita.json';
-import type { ScriptureBook, ScriptureVerse } from './types';
+import bhagavadGitaData from './bhagavad-gita.json' with { type: 'json' };
+import type { ScriptureBook, ScriptureVerse } from './types.js';
 
 const bhagavadGitaVerses: ScriptureVerse[] = (bhagavadGitaData as ScriptureVerse[]).map(
   (v) => ({

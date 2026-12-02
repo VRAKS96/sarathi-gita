@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { retrieveRelevantShlokas } from '../src/lib/librarian';
-import type { ScriptureVerse } from '../src/data/scriptures/types';
+import { retrieveRelevantShlokas } from '../src/lib/librarian.js';
+import type { ScriptureVerse } from '../src/data/scriptures/types.js';
 
 interface ChatHistoryItem {
   role: 'user' | 'assistant';
